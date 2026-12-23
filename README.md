@@ -11,6 +11,8 @@ A Plugin for **Minecraft 1.21 - 26.2** featuring Orbitals:
 - `/orbital totem [coords]` → **Totem of Undying that teleports you on pop**
 - `/orbital wither` → **Wither skulls rain from above for 30 seconds, tracking nearby players**
 - `/orbital chunkeater` → **Armorstand ready to destroy the whole Chunk**
+- `/orbital warden` → **50 wardens get flung out of the sky onto your target**
+- `/orbital pearl` → **Pull once to mark everyone in your chunk, pull again to pearl them to you**
 ---
 
 ## Features
@@ -23,6 +25,8 @@ A Plugin for **Minecraft 1.21 - 26.2** featuring Orbitals:
 | **Wither Cannon** | Wither skulls from above for **30 seconds**, tracks the nearest player (never the caster)        |
 | **Totem Stasis** | Vanilla-looking **Totem stasis** — pops and teleports you to the coords you set                 |
 | **Chunkeater** | Powerful Armorstand that destroys a whole Chunk                                                 |
+| **Warden Cannon** | 50 wardens hover above the target, then get flung outward and drop - angry at everyone nearby except you |
+| **Pearl Puller** | 1st pull marks every player in your chunk onto the rod, 2nd pull drops a pearl per player into your current chunk - they get teleported where it lands |
 | **One-Time Use** | Rod breaks after single use                                                                     |
 | **Fully Configurable** | `config.yml` for rings, yield, height, delay, TNT block damage                                  |
 | **Permission System** | `orbital.use` — easy with LuckPerms                                                             |
@@ -32,7 +36,7 @@ A Plugin for **Minecraft 1.21 - 26.2** featuring Orbitals:
 
 ## Installation
 
-1. Download `OrbitalStrike-1.7.0.jar`
+1. Download `OrbitalStrike-1.7.5.jar`
 2. Place it in your `plugins/` folder
 3. Go into **"spigot.yml"** and set **"max-tnt-per-tick"** to **1000** else it might cause problems
 4. **Start the server**
@@ -52,6 +56,8 @@ A Plugin for **Minecraft 1.21 - 26.2** featuring Orbitals:
 | `/orbital stasis [coords]` | Gives you a **Stasis Rod** |
 | `/orbital totem [coords]` | Gives you a **Totem stasis** |
 | `/orbital chunkeater` | Gives you a **Chunkeater Armorstand** |
+| `/orbital warden` | Gives you a **Warden Cannon** |
+| `/orbital pearl` | Gives you a **Pearl Puller** |
 
 > **Permission:** `orbital.use`  
 > → Default: **OPs only**  

@@ -51,6 +51,12 @@ public class FishingRodListener implements Listener {
 
         String type = plugin.getPendingStrikes().remove(playerId);
 
+        if (type.equals("pearl")) {
+            ItemStack rod = heldStrikeRod(player);
+            if (rod != null) executor.executePearl(player, rod);
+            return;
+        }
+
         if (executor.checkCooldownPublic(player, type)) {
             return;
         }
@@ -74,6 +80,14 @@ public class FishingRodListener implements Listener {
         if (target == null) return;
 
         executor.execute(player, new ItemStack(Material.FISHING_ROD), type, target);
+    }
+
+    private ItemStack heldStrikeRod(Player player) {
+        ItemStack main = player.getInventory().getItemInMainHand();
+        if (main.getType() == Material.FISHING_ROD && rodFactory.isStrikeRod(main)) return main;
+        ItemStack off = player.getInventory().getItemInOffHand();
+        if (off.getType() == Material.FISHING_ROD && rodFactory.isStrikeRod(off)) return off;
+        return null;
     }
 
     private boolean consumeStrikeRod(Player player) {

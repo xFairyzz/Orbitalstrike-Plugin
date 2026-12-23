@@ -62,6 +62,8 @@ public class PluginConfig {
         addStabDefaults();
         addDogsDefaults();
         addWitherDefaults();
+        addWardenDefaults();
+        addPearlDefaults();
         cfg.options().copyDefaults(true);
     }
 
@@ -80,6 +82,8 @@ public class PluginConfig {
         cooldowns.put("stasis", 240);
         cooldowns.put("wither", 240);
         cooldowns.put("totem", 240);
+        cooldowns.put("warden", 600);
+        cooldowns.put("pearl", 240);
         cfg.addDefault("cooldowns", cooldowns);
     }
 
@@ -99,6 +103,8 @@ public class PluginConfig {
         strikes.put("stasis.enabled", true);
         strikes.put("wither.enabled", true);
         strikes.put("totem.enabled", true);
+        strikes.put("warden.enabled", true);
+        strikes.put("pearl.enabled", true);
         for (Map.Entry<String, Boolean> entry : strikes.entrySet()) {
             cfg.addDefault("strikes." + entry.getKey(), entry.getValue());
         }
@@ -157,5 +163,16 @@ public class PluginConfig {
         cfg.addDefault("wither.speed", 1.2);
         cfg.addDefault("wither.skulls", 3);
         cfg.addDefault("wither.duration-ticks", 600);
+    }
+
+    private void addWardenDefaults() {
+        cfg.addDefault("warden.count", 50);
+        cfg.addDefault("warden.height", 15);
+        cfg.addDefault("warden.radius", 20.0);
+        cfg.addDefault("warden.target-range", 48.0);
+    }
+
+    private void addPearlDefaults() {
+        cfg.addDefault("pearl.height", 20);
     }
 }

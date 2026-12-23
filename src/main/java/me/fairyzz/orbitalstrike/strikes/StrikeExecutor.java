@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
@@ -28,6 +29,8 @@ public class StrikeExecutor {
     private final ChunkEaterStrike chunkEaterStrike;
     private final StasisStrike stasisStrike;
     private final WitherStrike witherStrike;
+    private final WardenStrike wardenStrike;
+    private final PearlPullerStrike pearlStrike;
 
     public StrikeExecutor(OrbitalStrikePlugin plugin) {
         this.plugin = plugin;
@@ -40,6 +43,8 @@ public class StrikeExecutor {
         this.chunkEaterStrike = new ChunkEaterStrike(plugin);
         this.stasisStrike = new StasisStrike(plugin);
         this.witherStrike = new WitherStrike(plugin);
+        this.wardenStrike = new WardenStrike(plugin);
+        this.pearlStrike = new PearlPullerStrike(plugin);
     }
 
     private boolean checkCooldown(Player player, String type) {
@@ -101,6 +106,7 @@ public class StrikeExecutor {
                 case "dogs" -> dogsStrike.spawn(target.getWorld(), target, player);
                 case "chunkeater" -> chunkEaterStrike.spawn(target.getWorld(), target);
                 case "wither" -> witherStrike.spawn(target.getWorld(), target, player);
+                case "warden" -> wardenStrike.spawn(target.getWorld(), target, player);
             }
             Bukkit.getScheduler().runTaskLater(plugin, () -> plugin.getStrikeTNT().remove(strikeId), 200L);
         });
@@ -162,5 +168,29 @@ public class StrikeExecutor {
         setCooldown(player, "stasis");
 
         stasisStrike.execute(player, item);
+    }
+
+    public void executePearl(Player player, ItemStack rod) {
+        if (!cfg.isStrikeEnabled("pearl")) {
+            player.sendMessage("§cThis orbital strike is disabled.");
+            return;
+        }
+        if (cfg.isWorldDisabled(player.getWorld())) {
+            player.sendMessage("§cOrbitals are disabled in this world");
+            return;
+        }
+
+        if (!pearlStrike.hasMarks(rod)) {
+            pearlStrike.mark(player, rod);
+            return;
+        }
+
+        if (checkCooldown(player, "pearl")) return;
+        setCooldown(player, "pearl");
+
+        List<UUID> marks = pearlStrike.readMarks(rod);
+        rod.setAmount(rod.getAmount() - 1);
+        player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
+        pearlStrike.fire(player, marks);
     }
 }

@@ -18,6 +18,10 @@ strikes:
     enabled: true
   totem:
     enabled: true
+  warden:
+    enabled: true
+  pearl:
+    enabled: true
 
 cooldowns:
   enabled: false
@@ -28,6 +32,8 @@ cooldowns:
   stasis: 240
   wither: 240
   totem: 240
+  warden: 600
+  pearl: 240
 
 rod:
   distance: 100
@@ -64,3 +70,12 @@ wither:
   speed: 3
   skulls: 15
   duration-ticks: 600
+
+warden:
+  count: 50
+  height: 15
+  radius: 20.0
+  target-range: 48.0
+
+pearl:
+  height: 20

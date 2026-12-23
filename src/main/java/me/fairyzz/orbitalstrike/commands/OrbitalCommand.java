@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 
 public class OrbitalCommand implements CommandExecutor, TabCompleter {
 
-    private static final String[] STRIKE_TYPES = {"nuke", "stab", "dogs", "chunkeater", "stasis", "wither", "totem"};
+    private static final String[] STRIKE_TYPES = {"nuke", "stab", "dogs", "chunkeater", "stasis", "wither", "totem", "warden", "pearl"};
     private static final List<String> COORD_TYPES = List.of("stasis", "totem");
 
     private final OrbitalStrikePlugin plugin;

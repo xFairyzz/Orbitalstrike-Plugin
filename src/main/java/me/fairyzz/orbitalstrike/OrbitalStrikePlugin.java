@@ -6,6 +6,8 @@ import me.fairyzz.orbitalstrike.listeners.ChunkEaterPlaceListener;
 import me.fairyzz.orbitalstrike.listeners.ExplosionListener;
 import me.fairyzz.orbitalstrike.listeners.FishingRodListener;
 import me.fairyzz.orbitalstrike.listeners.InteractListener;
+import me.fairyzz.orbitalstrike.listeners.PearlLandListener;
+import me.fairyzz.orbitalstrike.listeners.WardenListener;
 import me.fairyzz.orbitalstrike.listeners.TotemStasisListener;
 import me.fairyzz.orbitalstrike.updater.UpdateChecker;
 import org.bukkit.NamespacedKey;
@@ -50,6 +52,8 @@ public class OrbitalStrikePlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ChunkEaterPlaceListener(this), this);
         getServer().getPluginManager().registerEvents(new TotemStasisListener(this), this);
         getServer().getPluginManager().registerEvents(new ExplosionListener(this), this);
+        getServer().getPluginManager().registerEvents(new WardenListener(this), this);
+        getServer().getPluginManager().registerEvents(new PearlLandListener(this), this);
 
         getServer().getScheduler().runTaskLater(this, () -> updateChecker.sendConsoleUpdate(), 40L);
     }

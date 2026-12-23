@@ -38,6 +38,16 @@ public class InteractListener implements Listener {
 
         if (type.equals("chunkeater")) return;
 
+        if (type.equals("pearl")) {
+            if (throwRod) {
+                plugin.getPendingStrikes().put(player.getUniqueId(), type);
+            } else {
+                executor.executePearl(player, item);
+                event.setCancelled(true);
+            }
+            return;
+        }
+
         if (type.equals("stasis")) {
             if (throwRod) {
                 plugin.getPendingStrikes().put(player.getUniqueId(), type);

@@ -57,6 +57,8 @@ public class StrikeRodFactory {
             case "Chunk Eater"  -> "chunkeater";
             case "Stasis"       -> "stasis";
             case "Wither shot"  -> "wither";
+            case "Warden Cannon" -> "warden";
+            case "Pearl Puller" -> "pearl";
             default             -> null;
         };
     }
@@ -69,6 +71,8 @@ public class StrikeRodFactory {
             case "chunkeater" -> "Chunk Eater";
             case "stasis"     -> "Stasis";
             case "wither"     -> "Wither shot";
+            case "warden"     -> "Warden Cannon";
+            case "pearl"      -> "Pearl Puller";
             default           -> "Orbital Strike Rod";
         };
     }
